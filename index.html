@@ -16,7 +16,176 @@
     <li>Hack Club is cool</li>
     <li>Hack Club is cool</li>
   </ul>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Ultimate Bear Quiz</title>
+</head>
+<body bgcolor="#F5DEB3" text="#3E2723">
+
+  <center>
+    <h1>🐻 The Ultimate Bear Quiz 🐻</h1>
+    <p>Test your knowledge about bears around the world! <b>No CSS was used to make this page.</b></p>
+    <hr width="80%">
+  </center>
+
+  <table border="1" cellpadding="10" cellspacing="0" align="center" bgcolor="#FFF8DC" width="80%">
+    <tr>
+      <td>
+        <h2>Quick Bear Facts</h2>
+        <ul>
+          <li><b>Polar Bears</b> have black skin under their white fur.</li>
+          <li><b>Giant Pandas</b> spend up to 12 hours a day eating bamboo.</li>
+          <li><b>Sun Bears</b> have the longest tongues of any bear species.</li>
+        </ul>
+      </td>
+    </tr>
+  </table>
+
+  <br>
+
+  <form id="bearQuiz">
+    <table border="1" cellpadding="15" cellspacing="0" align="center" bgcolor="#FFFFFF" width="80%">
+      
+      <!-- Question 1 -->
+      <tr>
+        <td>
+          <h3>1. Which bear species is the largest carnivore on land?</h3>
+          <input type="radio" name="q1" value="grizzly" id="q1a">
+          <label for="q1a">Grizzly Bear</label><br>
+          
+          <input type="radio" name="q1" value="polar" id="q1b">
+          <label for="q1b">Polar Bear</label><br>
+          
+          <input type="radio" name="q1" value="black" id="q1c">
+          <label for="q1c">American Black Bear</label>
+        </td>
+      </tr>
+
+      <!-- Question 2 -->
+      <tr>
+        <td>
+          <h3>2. What makes up 99% of a Giant Panda's diet?</h3>
+          <select name="q2" id="q2">
+            <option value="">-- Choose an answer --</option>
+            <option value="berries">Berries and honey</option>
+            <option value="fish">Salmon and trout</option>
+            <option value="bamboo">Bamboo</option>
+            <option value="insects">Termites and ants</option>
+          </select>
+        </td>
+      </tr>
+
+      <!-- Question 3 -->
+      <tr>
+        <td>
+          <h3>3. Which bear has a golden crescent moon shape on its chest?</h3>
+          <input type="radio" name="q3" value="sun" id="q3a">
+          <label for="q3a">Sun Bear</label><br>
+          
+          <input type="radio" name="q3" value="sloth" id="q3b">
+          <label for="q3b">Sloth Bear</label><br>
+          
+          <input type="radio" name="q3" value="spectacled" id="q3c">
+          <label for="q3c">Spectacled Bear</label>
+        </td>
+      </tr>
+
+      <!-- Question 4 -->
+      <tr>
+        <td>
+          <h3>4. True or False: Bears are completely blind when they are born.</h3>
+          <input type="radio" name="q4" value="true" id="q4a">
+          <label for="q4a">True</label><br>
+          
+          <input type="radio" name="q4" value="false" id="q4b">
+          <label for="q4b">False</label>
+        </td>
+      </tr>
+
+      <!-- Submit Button -->
+      <tr>
+        <td align="center" bgcolor="#DEB887">
+          <button type="button" onclick="gradeQuiz()"><b>Submit My Answers!</b></button>
+          <button type="reset" onclick="resetQuiz()">Reset Quiz</button>
+        </td>
+      </tr>
+
+    </table>
+  </form>
+
+  <br>
+
+  <!-- Score Display Area -->
+  <center>
+    <h2 id="result"></h2>
+    <p id="feedback"></p>
+  </center>
+
+  <br>
+
+  <center>
+    <details>
+      <summary><b>Click here for a secret bear joke!</b></summary>
+      <p><tt>What do you call a bear with no teeth? A gummy bear!</tt></p>
+    </details>
+    <hr width="80%">
+    <p><small>Built with 100% pure HTML &amp; JS for Hack Club Flavorless.</small></p>
+  </center>
+
+  <!-- JavaScript for Grading -->
+  <script>
+    function gradeQuiz() {
+      var score = 0;
+      var total = 4;
+
+      // Check Question 1
+      var q1 = document.querySelector('input[name="q1"]:checked');
+      if (q1 && q1.value === "polar") {
+        score++;
+      }
+
+      // Check Question 2
+      var q2 = document.getElementById("q2").value;
+      if (q2 === "bamboo") {
+        score++;
+      }
+
+      // Check Question 3
+      var q3 = document.querySelector('input[name="q3"]:checked');
+      if (q3 && q3.value === "sun") {
+        score++;
+      }
+
+      // Check Question 4
+      var q4 = document.querySelector('input[name="q4"]:checked');
+      if (q4 && q4.value === "true") {
+        score++;
+      }
+
+      // Display Result
+      var resultText = document.getElementById("result");
+      var feedbackText = document.getElementById("feedback");
+
+      resultText.innerHTML = "You scored " + score + " out of " + total + "!";
+
+      if (score === 4) {
+        feedbackText.innerHTML = "🏆 Amazing! You are a certified Bear Expert!";
+      } else if (score >= 2) {
+        feedbackText.innerHTML = "🐾 Great job! You know a lot about bears.";
+      } else {
+        feedbackText.innerHTML = "🍯 Keep studying! Try again to beat your score.";
+      }
+    }
+
+    function resetQuiz() {
+      document.getElementById("result").innerHTML = "";
+      document.getElementById("feedback").innerHTML = "";
+    }
+  </script>
+
+</body>
 </html>
-<h2>
-  MIHI NOMEN EST
-</h2>
+
+</html>
